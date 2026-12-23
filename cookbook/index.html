@@ -12,9 +12,12 @@
 #filters{margin:20px 0 12px}#count{color:var(--red)}.page details{margin:16px 0}#book .page nav{margin:12px 0}
 @media(max-width:640px){.section{font-size:35px;margin-bottom:20px}.find #search{flex-basis:100%}.find select{width:100%}.intro .photo{max-height:180px}.size{gap:8px}.bar button{font-size:13px}.meta{letter-spacing:.5px}}
 @media print{.page details,.find,#filters,.bar{display:none!important}.photo svg{max-height:140px}article{break-inside:avoid}}
+#sections{margin:20px 0 12px;gap:6px}#sections button{font-size:17px;font-weight:700}#sections .on{background:var(--red)}#filters{margin:0;gap:4px}#filters button{font-size:13px;padding:8px 12px}.meta{font-size:11px;letter-spacing:.6px}.section small{vertical-align:middle}.open{overflow-wrap:anywhere}
+@media(max-width:640px){#sections{display:grid;grid-template-columns:1fr 1.25fr}#sections button{font-size:14px;padding:10px 4px}#filters button{padding:7px 9px}.section{font-size:34px}}
+@media print{#sections{display:none}}
 </style></head><body>
 <main><header><b><svg viewBox="0 0 40 42"><path d="M3 17a17 17 0 0034 0zM14 28L8 41h4l6-12m8-1 6 13h-4l-6-12M10 14Q3 9 12 3q-3 5 1 8l-1 3m7 0Q12 8 22 0q-4 6 0 10l-1 4m7 0q-6-5 3-11-4 5 0 8l-1 3"/></svg>Robbie’s backyard</b><button class=dark id=list onclick="shopping()"></button></header>
-<h1>Grill <i>Classics</i></h1><section id=top></section><nav id=filters></nav><div class=find><input type=search id=search aria-label="Search recipes" placeholder="Search recipes, ingredients or regions…" oninput="query=this.value;render()"><select id=course aria-label="Dish type" onchange="course=this.value;render()"><option>All dishes</option><option>Mains</option><option>Beef</option><option>Chicken</option><option>Pork</option><option>Lamb</option><option>Seafood</option><option>Vegetarian</option><option>Sides</option><option>Dessert</option></select></div><div class=row><small id=count></small><span>Tap + on a dish to add it to your shopping list.</span></div><div id=grid></div>
+<h1>Grill <i>Classics</i></h1><section id=top></section><nav id=sections aria-label="Course"></nav><nav id=filters aria-label="Cuisine"></nav><div class=find><input type=search id=search aria-label="Search recipes" placeholder="Search recipes, ingredients or regions…" oninput="query=this.value;render()"><select id=course aria-label="Dish type" onchange="course=this.value;render()"><option>All dishes</option><option>Beef</option><option>Chicken</option><option>Pork</option><option>Lamb</option><option>Seafood</option><option>Vegetarian</option></select></div><div class=row><small id=count></small><span>Tap + on a dish to add it to your shopping list.</span></div><div id=grid></div>
 <details open><summary>First cook? Set up two heat zones</summary><p>Preheat with the lid down for 10–15 minutes, then clean the grates. On gas, leave a burner off. On charcoal, bank hot coals to one side. Sear over the heat and use the cooler side with the lid closed to finish thicker cuts or dodge flare-ups.</p><p>Recipe times include prep and resting for one batch after preheating. Add any listed marinating time. Refrigerate raw meat while marinating. Leave room to turn each piece. For a crowd, cook in batches at the same heat. Use clean utensils and a fresh platter for cooked food.</p></details>
 <footer>Use a thermometer in the thickest part of meat and fish, away from bone. <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov temperature chart ↗</a></footer></main>
 <dialog id=book></dialog>
@@ -43,6 +46,448 @@ const indices=[0,0,0,0,2,0,1,2,0],drawings=['burger','steak','wing','fish','shri
 recipes.forEach((r,i)=>r.push(['American','Mexican','Mediterranean'][indices[i]],drawings[i]));
 recipes.push(...[["Ballpark hot dogs", "Beef", "15 min", "375°F", "A butter-toasted bun stands up to a generous pile of relish.", "4 _ beef franks|4 _ hot dog buns|1 tbsp softened unsalted butter|2 tbsp yellow mustard|3 tbsp sweet pickle relish|2 tbsp diced white onion", "Set fully cooked franks over direct heat. Roll a quarter turn every minute or so until blistered and steaming throughout, about 6–8 minutes. Aim for 165°F.|Open buns like books, spread with butter and toast cut side down for 30 seconds.|Nestle the dogs inside. Spoon relish down one side and finish with onion and a thin zigzag of mustard.", "American", "dog"], ["California avocado burgers", "Beef", "25 min", "450°F", "A little chipotle turns plain mayo into a smoky burger sauce.", "12 oz 80/20 ground beef|2 _ potato buns|2 _ pepper jack slices|1 _ avocados|1 tbsp lime juice|2 tbsp mayonnaise|1 tsp minced chipotle in adobo|.5 tsp fine sea salt", "Mix mayo and chipotle. Slice avocado and dress with lime. Divide beef into 6 oz patties, making a shallow dip in each. Salt both sides.|Grill directly for 4 minutes. Flip, add cheese and cook another 3–5 minutes to 160°F in the center.|Toast buns briefly on the cooler edge. Spread sauce on both halves and tuck avocado above the patties.", "American", "burger"], ["Memphis dry ribs", "Pork", "210 min", "275°F", "A peppery paprika crust and a vinegar mop, with no sticky sauce.", "2 lb pork baby back ribs|1 tbsp smoked paprika|2 tsp brown sugar|1 tsp fine sea salt|1 tsp garlic powder|.5 tsp black pepper|2 tbsp apple cider vinegar", "Pull the thin membrane off the bone side with a paper towel. Combine dry ingredients and rub all over. Leave racks in roughly 2 lb sections.|Place bone side down over indirect heat. Close lid and hold 275°F for 90 minutes. Brush with vinegar diluted with an equal amount of water.|Wrap each section tightly in foil. Cook indirectly another 60–90 minutes. Unwrap carefully and return to the grate for 15 minutes to set the crust.|Aim for 195–203°F between bones and a probe that slips in easily. Allow extra time as needed. Rest 10 minutes before cutting between bones.", "American", "ribs"], ["Santa Maria tri-tip", "Beef", "65 min", "375°F", "Note the two grain directions before grilling this California cut.", "1.5 lb trimmed tri-tip|1 tsp fine sea salt|1 tsp coarse black pepper|1 tsp garlic powder|1 tbsp olive oil|1 tbsp red wine vinegar", "Rub the roast with oil, salt, pepper and garlic. For a crowd use several similar-size roasts.|Cook covered over indirect heat for 25–40 minutes, turning halfway, to about 130°F. Brush with vinegar.|Sear over the hottest part for 2–4 minutes per side. Return to indirect heat as needed to reach 145°F.|Rest 10 minutes. Split where the grain changes direction and carve each section thinly across its grain.", "American", "steak"], ["Buffalo wings", "Chicken", "50 min", "425°F", "Dry skin and indirect heat give these wings their crunch.", "1.5 lb split chicken wings|1 tsp aluminum-free baking powder|.5 tsp fine sea salt|3 tbsp cayenne hot sauce|2 tbsp unsalted butter|.5 tsp garlic powder", "Blot wings very dry. Toss evenly with salt and baking powder. Space on the cool side, skin up.|Cover and cook 30–40 minutes, turning halfway. Melt butter in a small pan and stir in hot sauce and garlic powder off heat.|Crisp directly for 1–2 minutes per side, moving away from flames. Check for at least 165°F clear of the bone. Toss immediately in warm sauce.", "American", "wing"], ["Maple mustard chops", "Pork", "30 min", "425°F", "A sharp cider glaze balances sweet maple syrup.", "2 _ boneless pork chops (1 inch thick)|1 tbsp Dijon mustard|1 tbsp maple syrup|1 tsp apple cider vinegar|1 tsp neutral oil|.5 tsp fine sea salt", "Whisk mustard, syrup and vinegar. Reserve half for serving. Pat pork dry and rub with oil and salt.|Sear directly 3 minutes per side. Move to indirect heat and brush with the remaining glaze. Discard used glaze.|Close lid and cook another 3–8 minutes to 145°F. Rest 5 minutes and spoon on the clean reserved glaze.", "American", "steak"], ["Loaded potato boats", "Sides", "40 min", "400°F", "Crisp skins double as handles for sharp cheddar and scallions.", "2 _ medium russet potatoes|2 tsp neutral oil|.25 tsp fine sea salt|.5 cup grated cheddar|2 tbsp sour cream|2 _ scallions", "Halve potatoes lengthwise. Simmer in salted water using half the salt for 12–15 minutes until just tender. Drain and steam dry.|Oil the cut sides and sprinkle with remaining salt. Grill cut side down over direct heat for 4–6 minutes until golden.|Flip onto the cool side. Rough up centers with a fork, add cheddar and cover for 3–5 minutes until melted. Top with sour cream and sliced scallions.", "American", "potato"], ["Carne asada tacos", "Beef", "25 min + 45 min chill", "500°F", "Skirt steak, orange and a little char are the foundation of these street tacos.", "1 lb skirt steak|3 tbsp orange juice|1 tbsp lime juice|2 _ garlic cloves|1 tsp ground cumin|.75 tsp fine sea salt|1 tbsp neutral oil|6 _ corn tortillas|3 tbsp diced white onion|2 tbsp chopped cilantro", "Cut skirt into manageable lengths. Mix juices, grated garlic, cumin, salt and oil. Coat steak and refrigerate 45 minutes.|Discard marinade and blot steak dry. Sear directly 2–4 minutes per side depending on thickness to 145°F.|Rest 5 minutes while warming tortillas for 15 seconds per side. Slice thinly across the grain, chop, then pile into tortillas with onion and cilantro.", "Mexican", "taco"], ["Poblanos con queso", "Sides", "30 min", "425°F", "Blistered peppers filled with Oaxaca cheese and sweet corn.", "2 _ large poblano peppers|.5 cup shredded Oaxaca cheese|.5 cup corn kernels|2 tbsp diced white onion|1 tsp neutral oil|1 tbsp chopped cilantro", "Grill whole poblanos directly, turning until blackened in patches all over, 6–9 minutes. Cover in a bowl for 8 minutes.|Meanwhile sauté onion and corn in oil in a grill-safe skillet until golden, about 5 minutes. Stir in cheese off heat.|Rub loose skin from peppers. Slit one side, remove seeds and fill with corn mixture. Set slit up over indirect heat, cover 5–7 minutes until molten and scatter with cilantro.", "Mexican", "pepper"], ["Pollo asado", "Chicken", "35 min + 2 hr chill", "400°F", "Achiote paste gives citrus-marinated chicken its deep brick color.", "1 lb boneless skinless chicken thighs|1 tbsp achiote paste|3 tbsp orange juice|1 tbsp lime juice|2 _ garlic cloves|1 tsp dried Mexican oregano|1 tbsp neutral oil|.5 tsp fine sea salt", "Mash achiote with juices, crushed garlic, oregano, oil and salt. Rub into unfolded thighs and refrigerate 2 hours.|Discard excess marinade. Grill directly 4–5 minutes per side, moving to the cooler edge if the paste starts to blacken.|Finish covered over indirect heat for 3–10 minutes to at least 165°F. Rest 5 minutes before cutting into strips.", "Mexican", "wing"], ["Costillas asadas", "Beef", "25 min + 1 hr chill", "475°F", "Thin crosscut beef ribs pick up char in minutes.", "1.5 lb flanken beef short ribs (½ inch)|2 tbsp lime juice|2 tbsp orange juice|2 _ garlic cloves|1 tsp dried Mexican oregano|.75 tsp fine sea salt|.5 tsp black pepper|4 _ scallions", "Wipe away any bone chips with a damp paper towel. Rub ribs with juices, minced garlic, oregano, salt and pepper. Refrigerate 1 hour.|Pat dry and discard marinade. Lay ribs across hot grates. Grill 3–5 minutes per side until browned and 145°F away from bone.|Rest 5 minutes. Meanwhile char scallions for 2–3 minutes, turning often. Cut ribs between bones and serve alongside scallions.", "Mexican", "ribs"], ["Pescado a la talla", "Seafood", "30 min", "400°F", "A quick guajillo adobo coats firm white fish.", "2 _ skin-on snapper fillets (6 oz each)|2 _ dried guajillo chiles|1 _ garlic cloves|1 tbsp mayonnaise|1 tbsp lime juice|.5 tsp dried Mexican oregano|.5 tsp fine sea salt|1 tsp neutral oil", "Stem and seed the chiles. Toast in a dry pan for 10 seconds per side, soak in hot water for 12 minutes and drain.|Blend with garlic, mayo, lime, oregano, salt and enough soaking water to make a thick paste. Oil the skin and brush paste over flesh.|Place skin down on a clean grate over medium direct heat. Cover 4 minutes, then move to indirect heat until 145°F, roughly 4–8 minutes more. Lift with a wide spatula.", "Mexican", "fish"], ["Tacos al pastor-style", "Pork", "35 min + 2 hr chill", "450°F", "Thin pork shoulder and grilled pineapple bring the flavors of the trompo to a home grill.", "1 lb pork shoulder steaks (½ inch)|1 tbsp achiote paste|1 tbsp minced chipotle in adobo|2 tbsp orange juice|1 tbsp apple cider vinegar|.5 tsp fine sea salt|2 _ pineapple rings|6 _ corn tortillas|2 tbsp diced white onion|2 tbsp chopped cilantro", "Mash achiote, chipotle, juice, vinegar and salt. Coat pork and chill for 2 hours. Discard excess marinade.|Grill pineapple directly about 3 minutes per side. Dice on a clean board. Sear pork 3–5 minutes per side, shifting off direct heat if needed to reach 145°F without burning.|Rest pork 5 minutes while warming tortillas on the grate. Chop pork finely and divide among tortillas with pineapple, onion and cilantro.", "Mexican", "taco"], ["Camarones al ajillo", "Seafood", "20 min", "425°F", "Toasted garlic and dried chile perfume a warm finishing oil.", ".75 lb peeled deveined large shrimp|3 _ garlic cloves|1 _ dried árbol chiles|2 tbsp olive oil|.25 tsp fine sea salt|1 tbsp lime juice|1 tbsp chopped cilantro", "Slice garlic and crumble chile. Heat with three quarters of the oil in a small pan over low heat until garlic is pale gold, then pull off heat.|Coat shrimp with remaining oil and salt. Thread onto metal skewers. Grill directly 2–3 minutes per side until pearly and opaque throughout.|Stir lime and cilantro into warm garlic oil. Slide shrimp off skewers and toss in the oil.", "Mexican", "shrimp"], ["Salsa roja tatemada", "Sides", "20 min", "450°F", "Charred skins give this chunky table salsa its smoky edge.", "3 _ Roma tomatoes|1 _ jalapeños|.5 _ white onions|2 _ garlic cloves|1 tbsp lime juice|2 tbsp chopped cilantro|.25 tsp fine sea salt", "Cut onion into wedges. Wrap unpeeled garlic in foil. Set both on direct heat with whole tomatoes and jalapeños.|Turn every few minutes. Pull chile and onion when blistered, 6–8 minutes. Give tomatoes and garlic 10–12 minutes until soft.|Peel garlic and stem chile. Pulse with tomatoes, onion, lime and salt until coarse, starting with half the chile. Fold in cilantro and adjust heat with remaining chile.", "Mexican", "tomato"], ["Calabacitas tostadas", "Sides", "20 min", "425°F", "Charred squash and corn finished with lime and salty cheese.", "2 _ small zucchini|1 _ ears of corn|2 tsp neutral oil|.25 tsp fine sea salt|1 tbsp lime juice|.25 cup crumbled cotija|1 tbsp chopped cilantro", "Shuck corn. Cut squash lengthwise into thick planks. Toss both with oil and salt.|Grill corn directly for 10–12 minutes, turning often. Add squash for the last 6 minutes, turning once.|Slice kernels off the cob and dice squash. Toss warm with lime, cotija and cilantro.", "Mexican", "veg"], ["Greek chicken souvlaki", "Chicken", "25 min + 1 hr chill", "425°F", "Lemon, oregano and garlic with cool tzatziki.", "1 lb boneless chicken breast|2 tbsp olive oil|1 tbsp lemon juice|2 _ garlic cloves|1 tsp dried oregano|.5 tsp fine sea salt|2 _ pita breads|.5 cup tzatziki", "Cut chicken into 1-inch cubes. Toss with oil, lemon, grated garlic, oregano and salt. Refrigerate 1 hour.|Discard marinade and thread chicken loosely on metal skewers. Grill directly, turning every 3 minutes for 10–14 minutes to 165°F.|Warm pitas on the cooler edge for 30 seconds a side. Slide chicken into pita and spoon on tzatziki.", "Mediterranean", "skewer"], ["Turkish lamb şiş", "Lamb", "30 min + 3 hr chill", "450°F", "Onion juice seasons the lamb without leaving bits to burn.", "1 lb boneless lamb leg|.5 _ white onions|1 tbsp tomato paste|2 tbsp olive oil|1 tsp Aleppo pepper|.5 tsp fine sea salt|2 _ green bell peppers", "Grate onion and squeeze juice into a bowl. Stir in paste, oil, Aleppo pepper and salt. Cube lamb into 1¼-inch pieces and marinate refrigerated for 3 hours.|Discard marinade. Thread lamb onto metal skewers. Cut peppers into squares and thread separately.|Grill directly 9–14 minutes for lamb, rotating frequently, to 145°F. Grill peppers 6–8 minutes until blistered. Rest lamb 5 minutes before serving.", "Mediterranean", "skewer"], ["Lebanese beef kafta", "Beef", "25 min + 20 min chill", "425°F", "Flat skewers help hold these parsley-flecked kebabs in place.", "1 lb ground beef (85% lean)|.5 _ white onions|.25 cup chopped parsley|1 tsp Lebanese seven spice|.75 tsp fine sea salt|2 _ pita breads|2 tbsp tahini|1 tbsp lemon juice", "Grate onion and squeeze dry. Knead with cold beef, parsley, spice and salt until tacky. Press 4 oz portions around flat metal skewers in even logs. Chill 20 minutes.|Whisk tahini with lemon and enough cold water to drizzle. Warm bread briefly and set aside.|Grill kafta directly for 8–12 minutes, turning after the first side releases. Cook centers to 160°F. Wrap in pita with tahini.", "Mediterranean", "skewer"], ["Whole branzino", "Seafood", "30 min", "425°F", "A hot, clean grate helps the skin release in one piece.", "1 _ whole cleaned scaled branzino (1¼ lb)|1 _ lemons|4 _ thyme sprigs|1 tbsp olive oil|.5 tsp fine sea salt|1 tbsp chopped parsley", "Dry fish inside and out. Slice half the lemon and stuff cavity with slices and thyme. Rub skin with oil and season inside and out.|Place in a fish basket or directly across the grates. Cook covered 6–8 minutes until skin releases. Turn gently with two spatulas.|Grill 5–8 minutes more to 145°F in the thickest flesh near the backbone. Lift fillets away from bones, check for pin bones and finish with parsley and remaining lemon.", "Mediterranean", "fish"], ["Cypriot halloumi", "Sides", "15 min", "425°F", "A salty crust with a cool mint and honey dressing.", "8 oz halloumi|1 tsp olive oil|1 tbsp lemon juice|1 tsp honey|2 tbsp torn mint|1 cup cherry tomatoes", "Cut cheese into ½-inch slabs. Pat dry and brush with oil. Halve tomatoes and toss with lemon, honey and mint.|Grill cheese directly on clean grates for 2–3 minutes without disturbing until marked. Turn and cook 1–2 minutes more.|Lay the hot slabs over the dressed tomatoes. Spoon the juices over the cheese and eat while soft.", "Mediterranean", "cheese"], ["Sicilian swordfish", "Seafood", "20 min", "450°F", "Salmoriglio is a bright oregano sauce spooned over fish straight from the fire.", "2 _ swordfish steaks (6 oz, 1 inch thick)|2 tbsp olive oil|1 tbsp lemon juice|1 _ garlic cloves|1 tsp dried oregano|1 tbsp chopped parsley|.5 tsp fine sea salt", "Whisk three quarters of the oil with lemon, minced garlic, oregano, parsley and half the salt. Keep separate.|Pat fish dry and rub with remaining oil and salt. Grill directly 4–5 minutes, then turn with a spatula.|Cook another 3–5 minutes to 145°F. Transfer to a warm plate and spoon over the sauce.", "Mediterranean", "steak"], ["Moroccan chermoula carrots", "Sides", "25 min", "400°F", "Parboil first so the tips char just as the centers turn tender.", "1 lb medium carrots|2 tbsp olive oil|2 tbsp chopped cilantro|1 tbsp chopped parsley|1 _ garlic cloves|1 tbsp lemon juice|.5 tsp ground cumin|.5 tsp smoked paprika|.25 tsp fine sea salt", "Halve carrots lengthwise. Simmer 5–7 minutes until barely tender, drain and dry. Brush with half the oil.|Mash grated garlic with cumin, paprika and salt. Stir in herbs, lemon and remaining oil.|Grill carrots directly for 3–4 minutes per side until browned and tender. Toss with chermoula while hot.", "Mediterranean", "veg"], ["Baba ganoush", "Sides", "45 min", "450°F", "Cook the eggplant until it collapses for a silky, smoky dip.", "1 _ large globe eggplants|2 tbsp tahini|1 tbsp lemon juice|1 _ garlic cloves|.25 tsp fine sea salt|1 tbsp olive oil|1 tbsp chopped parsley|2 _ pita breads", "Pierce the eggplant several times. Grill whole over direct heat, turning every 5 minutes for 20–30 minutes until black and completely soft.|Cool 8 minutes. Split, scoop the flesh into a sieve and drain for 5 minutes. Discard peel.|Mash with tahini, lemon, grated garlic and salt. Swirl oil over the top and scatter parsley. Grill pita 30 seconds per side and cut into wedges.", "Mediterranean", "eggplant"], ["LA galbi", "Beef", "20 min + 4 hr chill", "450°F", "Korean BBQ · Crosscut short ribs in a savory pear marinade.", "1.5 lb flanken beef short ribs (½ inch)|3 tbsp soy sauce|.5 _ Asian pears|2 _ garlic cloves|1 tbsp brown sugar|1 tbsp toasted sesame oil|2 _ scallions", "Grate pear and garlic. Mix with soy, sugar, sesame oil and sliced scallion whites. Wipe bone fragments from ribs and refrigerate in marinade 4 hours.|Drain and discard marinade. Grill directly in a single layer about 3–5 minutes per side to 145°F away from bone. Move to cooler grates if sugar darkens too quickly.|Rest 5 minutes. Snip between bones with clean kitchen scissors and scatter with sliced scallion greens.", "Asian", "ribs"], ["Samgyeopsal wraps", "Pork", "25 min", "400°F", "Korean BBQ · Crisp pork belly, ssamjang and cold lettuce.", "1 lb skinless pork belly strips (½ inch)|3 _ garlic cloves|12 _ butter lettuce leaves|2 tbsp ssamjang|.5 cup kimchi|1 tbsp toasted sesame oil|.25 tsp fine sea salt", "Slice garlic thinly. Mix sesame oil and salt as a dipping sauce. Separate and dry lettuce.|Heat a grill-safe ridged pan with a fat channel over direct heat. Cook pork in batches for 4–6 minutes per side. Move pan off direct heat if fat smokes heavily.|Add garlic for the final minute. Cook pork to 145°F or higher until crisp. Rest 3 minutes, then snip into bites.|Dip pork in salted oil and wrap with garlic, kimchi and a dab of ssamjang in each leaf.", "Asian", "steak"], ["Dak bulgogi", "Chicken", "25 min + 1 hr chill", "400°F", "Korean BBQ · Spicy gochujang chicken with caramelized edges.", "1 lb boneless skinless chicken thighs|2 tbsp gochujang|1 tbsp soy sauce|1 tbsp honey|1 tbsp rice vinegar|2 _ garlic cloves|1 tsp toasted sesame oil|1 tsp sesame seeds", "Whisk gochujang with soy, honey, vinegar, grated garlic and oil. Unfold chicken and coat thoroughly. Cover and refrigerate 1 hour.|Scrape off thick excess paste and discard it. Grill directly about 4 minutes per side, shifting pieces away from flare-ups.|Cook covered on the cooler side until 165°F, another 4–10 minutes. Rest 3 minutes, slice and sprinkle with sesame seeds.", "Asian", "wing"], ["Negima yakitori", "Chicken", "30 min", "400°F", "Japanese BBQ · Chicken and scallions take turns on a glossy tare-glazed skewer.", "1 lb boneless skinless chicken thighs|6 _ scallions|3 tbsp soy sauce|3 tbsp mirin|1 tbsp sugar", "Simmer soy, mirin and sugar in a small pan until reduced by a third and lightly syrupy, about 5 minutes. Reserve half in a clean bowl.|Cut chicken and thick scallion sections into 1-inch pieces. Alternate on metal skewers. Grill directly 8–10 minutes, turning often.|Brush with working glaze for the last few turns, cooking to 165°F, roughly 3–5 minutes more. Discard working glaze and finish with the reserved tare.", "Asian", "skewer"], ["Yakiniku ribeye", "Beef", "20 min", "500°F", "Japanese BBQ · Grill a few slices at a time and dip them while sizzling.", "12 oz ribeye (¼-inch slices)|2 tbsp soy sauce|1 tbsp mirin|1 tsp sugar|1 _ garlic cloves|1 tsp toasted sesame oil|1 tsp sesame seeds|1 tsp neutral oil", "Simmer soy, mirin, sugar and grated garlic for 2 minutes. Remove from heat and stir in sesame oil and seeds. Divide into dipping bowls.|Brush a grill-safe griddle with neutral oil and preheat over high direct heat. Lay dry beef slices flat in small batches.|Sear 45–90 seconds per side to 145°F, checking from the edge. Rest 3 minutes on a clean plate. Dip just before eating.", "Asian", "steak"], ["Miso eggplant", "Sides", "25 min", "400°F", "Japanese nasu dengaku · Score the cut faces to catch the sweet miso glaze.", "2 _ Japanese eggplants|1 tbsp neutral oil|2 tbsp white miso|1 tbsp mirin|1 tsp sugar|1 tsp sesame seeds|1 _ scallions", "Halve eggplants lengthwise and score in diamonds without piercing skin. Brush with oil. Stir miso, mirin and sugar until smooth.|Grill cut side down directly for 4 minutes. Turn and cook covered for 5–8 minutes until soft.|Spread miso on cut sides. Cover on indirect heat for 3–5 minutes until bubbling. Sprinkle with sesame seeds and sliced scallion.", "Asian", "eggplant"], ["Sichuan málà beef", "Beef", "25 min", "450°F", "Chinese BBQ · Toasted Sichuan pepper brings a citrusy tingle to these spicy skewers.", "12 oz sirloin steak|1 tsp Sichuan peppercorns|1 tsp ground cumin|1 tsp Chinese chili flakes|.5 tsp fine sea salt|1 tbsp neutral oil|1 tsp sesame seeds", "Toast peppercorns in a dry skillet until fragrant, about 1 minute. Grind finely and mix with cumin, chili, salt and sesame. Set half aside for finishing.|Slice beef into ¾-inch cubes, oil and season with the other half. Thread on metal skewers, leaving a little space.|Grill directly 6–9 minutes, rotating every 2 minutes, to 145°F. Dust with reserved spice and rest 3 minutes.", "Asian", "skewer"], ["Xinjiang-style lamb chuan", "Lamb", "25 min", "475°F", "Chinese BBQ · Coarsely crushed cumin seeds bloom in sizzling lamb fat.", "1 lb lamb shoulder (boneless)|1 tbsp cumin seeds|1 tsp Chinese chili flakes|.75 tsp fine sea salt|1 tbsp neutral oil", "Trim tough connective tissue, keeping some soft fat. Cut into ¾-inch cubes. Crush cumin coarsely and combine with chili.|Toss lamb with oil, salt and half the spices. Thread onto metal skewers, alternating lean and fatty bites.|Grill directly for 7–11 minutes, rotating frequently. Sprinkle remaining spice on the last turn. Cook to 145°F and rest 5 minutes.", "Asian", "skewer"], ["Cantonese char siu", "Pork", "50 min + 8 hr chill", "375°F", "Chinese BBQ · A honey lacquer over five-spice pork shoulder.", "1 lb boneless pork shoulder|2 tbsp hoisin|1 tbsp soy sauce|1 tbsp Shaoxing wine|.5 tsp Chinese five-spice|2 _ garlic cloves|1 tbsp honey", "Cut pork into long strips about 1½ inches thick. Mix hoisin, soy, wine, five-spice and minced garlic. Reserve a third separately in the fridge and marinate pork in the rest for 8 hours refrigerated.|Discard used marinade. Grill covered over indirect heat for 25–35 minutes, turning halfway. Mix clean reserved sauce with honey.|Brush pork and turn frequently over direct heat for 2–4 minutes until lacquered. Finish indirectly if needed to reach 145°F. Rest 5 minutes and slice thinly.", "Asian", "ribs"], ["Thai gai yang", "Chicken", "45 min + 2 hr chill", "400°F", "Thai BBQ · Cilantro stems and white pepper perfume crackly chicken skin.", "1.5 lb bone-in skin-on chicken thighs|3 _ garlic cloves|2 tbsp minced cilantro stems|1 tsp white pepper|1 tbsp fish sauce|1 tbsp soy sauce|2 tsp brown sugar|1 _ limes", "Pound garlic, stems and pepper to a paste. Stir in fish sauce, soy and sugar. Rub under and over the skin and chill 2 hours.|Discard leftover marinade. Cook skin up over indirect heat, lid closed, for 25–35 minutes. Turn pieces halfway and check away from bone.|Crisp skin over direct heat for 2–4 minutes, watching the sugar closely. Finish indirectly to at least 165°F. Rest 5 minutes and serve with lime wedges.", "Asian", "wing"], ["Vietnamese lemongrass pork", "Pork", "25 min + 1 hr chill", "425°F", "Vietnamese thịt nướng · Thin shoulder steaks with a sweet, savory crust.", "1 lb pork shoulder steaks (½ inch)|2 tbsp minced tender lemongrass|2 _ garlic cloves|1 tbsp fish sauce|1 tbsp brown sugar|1 tbsp neutral oil|1 tbsp lime juice", "Combine lemongrass, minced garlic, fish sauce, sugar and oil. Massage into pork and marinate covered in the fridge for 1 hour.|Shake off loose bits and discard marinade. Sear directly for 3–5 minutes per side. Move to indirect heat if the sugar browns too early.|Once the center hits 145°F, rest 5 minutes. Slice across the grain and squeeze lime juice over the cut surfaces.", "Asian", "steak"], ["Indonesian satay ayam", "Chicken", "30 min + 30 min chill", "425°F", "Chicken skewers with kecap manis and a warm peanut sauce.", "1 lb boneless skinless chicken thighs|2 tbsp kecap manis|1 tbsp lime juice|2 _ garlic cloves|.25 cup smooth peanut butter|.25 cup coconut milk|1 tsp sambal oelek", "Cut chicken into 1-inch pieces. Mix kecap manis, lime and grated garlic. Reserve half separately. Coat chicken with the remainder and chill 30 minutes.|Warm peanut butter, coconut milk, sambal and reserved sauce in a saucepan. Whisk in a splash of water until pourable.|Discard raw marinade and thread chicken on metal skewers. Grill directly 10–14 minutes, turning frequently to prevent scorching, to 165°F. Serve with peanut sauce.", "Asian", "skewer"], ["Tandoori-style chicken", "Chicken", "30 min + 4 hr chill", "450°F", "Indian BBQ · Thick yogurt holds the spiced coating against the chicken.", "1 lb boneless skinless chicken thighs|.25 cup plain Greek yogurt|1 tbsp lemon juice|1 tbsp grated ginger|2 _ garlic cloves|1 tsp garam masala|1 tsp Kashmiri chili powder|.5 tsp fine sea salt|1 tbsp neutral oil", "Mix yogurt, lemon, ginger, crushed garlic, spices, salt and oil. Make shallow slashes in chicken. Rub paste into slashes and refrigerate 4 hours.|Scrape away heavy clumps and discard marinade. Grill directly about 4 minutes per side until lightly charred.|Move to indirect heat and cover for 4–10 minutes until the thickest part reaches 165°F. Rest 5 minutes before slicing.", "Asian", "wing"], ["Paneer tikka", "Vegetarian", "25 min + 30 min chill", "425°F", "Indian BBQ · Tangy spiced yogurt clings to cheese and peppers.", "10 oz paneer|1 _ bell peppers|.5 _ red onions|.25 cup plain Greek yogurt|1 tbsp neutral oil|1 tsp garam masala|1 tsp Kashmiri chili powder|.5 tsp fine sea salt|1 tbsp lemon juice", "Mix yogurt with oil, spices, salt and half the lemon juice. Cut paneer, peppers and onion into 1-inch pieces and coat gently. Refrigerate 30 minutes.|Alternate cheese and vegetables on metal skewers. Place on clean grates over direct heat and leave undisturbed for 3 minutes.|Rotate every 2–3 minutes until golden on each side, 9–12 minutes total. Drizzle with remaining lemon juice.", "Asian", "skewer"], ["Jamaican jerk chicken", "Chicken", "50 min + 6 hr chill", "375°F", "Caribbean · Allspice, thyme and Scotch bonnet make a fragrant, fiery paste.", "1.5 lb bone-in skin-on chicken thighs|3 _ scallions|.25 _ Scotch bonnet peppers|2 _ garlic cloves|1 tsp ground allspice|1 tsp fresh thyme leaves|1 tbsp lime juice|1 tbsp soy sauce|1 tbsp neutral oil|1 tsp brown sugar", "Wear gloves to seed the chile. Blend with scallions, garlic, allspice, thyme, lime, soy, oil and sugar. Rub under skin and over chicken. Cover and refrigerate 6 hours.|Discard leftover paste. Grill skin up on indirect heat with lid closed for 30–40 minutes, rotating positions halfway.|Finish skin down over direct heat for 2–4 minutes. Check for at least 165°F near the bone without touching it. Rest 5 minutes.", "Caribbean & South American", "wing"], ["Argentine choripán", "Pork", "30 min", "400°F", "South America · Fresh chorizo and sharp parsley chimichurri on toasted rolls.", "2 _ fresh Argentine pork chorizo links|2 _ crusty rolls|.25 cup chopped parsley|1 _ garlic cloves|.5 tsp dried oregano|.25 tsp chili flakes|1 tbsp red wine vinegar|2 tbsp olive oil|.25 tsp fine sea salt", "Stir parsley, minced garlic, oregano, chili, vinegar, oil and salt. Let stand as the sausages cook.|Grill links covered on indirect heat 15–20 minutes, turning halfway. Brown over direct heat for 3–5 minutes until 160°F inside.|Split cooked sausages lengthwise. Toast cut faces and opened rolls directly about 45 seconds. Sandwich with generous chimichurri.", "Caribbean & South American", "dog"], ["Brazilian pineapple", "Dessert", "15 min", "425°F", "Brazilian-style abacaxi · Warm cinnamon sugar over caramelized fruit.", "4 _ pineapple rings|1 tbsp brown sugar|.5 tsp ground cinnamon|1 tsp neutral oil|1 _ limes", "Pat fresh ¾-inch pineapple rings dry. Mix cinnamon and sugar. Cut lime into wedges.|Lightly oil the rings. Grill directly for 3 minutes until marked. Flip, sprinkle the hot faces with cinnamon sugar and cover for 2–3 minutes.|Turn sugared side down for just 15–30 seconds to caramelize. Lift immediately and squeeze lime over the warm rings.", "Caribbean & South American", "fruit"]]);
 
+recipes.push(...[
+ [
+  "Jalapeño poppers",
+  "Sides",
+  "25 min",
+  "400°F",
+  "Cheddar and crunchy crumbs over a creamy filling.",
+  "4 _ jalapeños|2 oz cream cheese|.25 cup grated cheddar|2 tbsp panko|1 tsp olive oil",
+  "Wear gloves to split peppers lengthwise and remove seeds and ribs. Mash cheeses together and pack into the halves.|Toss panko with oil and press onto cheese. Stand peppers cut side up in a grill-safe skillet.|Cover over indirect heat 15–20 minutes until soft and bubbling. Cool 3 minutes.",
+  "American",
+  "pepper"
+ ],
+ [
+  "Garlic pull-apart bread",
+  "Sides",
+  "20 min",
+  "375°F",
+  "A crisp loaf with pockets of Parmesan butter.",
+  "1 _ small baguettes|3 tbsp softened unsalted butter|2 _ garlic cloves|2 tbsp grated Parmesan|1 tbsp chopped parsley",
+  "Cut deep slits an inch apart, leaving the bottom crust connected. Mash grated garlic, parsley and Parmesan into butter.|Spread between slices and wrap in foil. Heat indirectly with lid down 10 minutes.|Open foil carefully and crisp another 4–6 minutes. Tear apart at the table.",
+  "American",
+  "bread"
+ ],
+ [
+  "Grilled wedge salad",
+  "Sides",
+  "15 min",
+  "450°F",
+  "A quick sear leaves the center cool and crunchy.",
+  "1 _ romaine hearts|2 tbsp buttermilk|2 tbsp mayonnaise|1 tsp lemon juice|2 tbsp crumbled blue cheese|1 tsp olive oil|.5 cup cherry tomatoes",
+  "Whisk buttermilk, mayo and lemon with half the cheese. Halve tomatoes.|Split lettuce through the core. Dry thoroughly, oil cut faces and grill directly for 45–75 seconds until striped.|Serve cut side up with dressing, tomatoes and remaining cheese.",
+  "American",
+  "veg"
+ ],
+ [
+  "Smoky skillet beans",
+  "Sides",
+  "30 min",
+  "400°F",
+  "Mustard and vinegar balance a molasses sauce.",
+  "1.5 cup cooked navy beans|.25 cup diced white onion|1 tsp neutral oil|2 tbsp ketchup|1 tbsp molasses|1 tsp yellow mustard|1 tsp apple cider vinegar|.5 tsp smoked paprika",
+  "Soften onion in oil in a cast-iron pan over direct heat 4 minutes.|Stir in drained beans and remaining ingredients. Add water to barely cover.|Simmer on the cooler edge 15–20 minutes. Stir twice and mash a spoonful of beans to thicken.",
+  "American",
+  "pot"
+ ],
+ [
+  "Smashed potatoes",
+  "Sides",
+  "35 min",
+  "425°F",
+  "Golden edges with rosemary and Parmesan.",
+  ".75 lb baby potatoes|1 tbsp olive oil|1 tsp chopped rosemary|.25 tsp fine sea salt|1 tbsp grated Parmesan",
+  "Simmer potatoes until tender, about 15 minutes. Drain, steam dry and flatten gently to ½ inch.|Brush with oil and salt. Grill on a hot griddle over direct heat 4–6 minutes per side.|Add rosemary for the last minute and toss with Parmesan off heat.",
+  "American",
+  "potato"
+ ],
+ [
+  "Queso fundido",
+  "Sides",
+  "20 min",
+  "400°F",
+  "Stretchy cheese with browned Mexican chorizo.",
+  "4 oz fresh Mexican pork chorizo|1 cup shredded Oaxaca cheese|2 tbsp diced white onion|4 _ corn tortillas",
+  "Remove casing and crumble sausage into a small cast-iron skillet. Brown directly with onion for 6–9 minutes until pork reaches 160°F. Drain excess fat.|Scatter cheese over sausage. Cover indirectly 4–6 minutes until melted.|Warm tortillas directly 15 seconds per side. Scoop cheese into warm tortillas.",
+  "Mexican",
+  "pot"
+ ],
+ [
+  "Tomatillo salsa verde",
+  "Sides",
+  "20 min",
+  "450°F",
+  "Tart grilled tomatillos and fresh cilantro.",
+  ".5 lb tomatillos|1 _ serrano peppers|.25 _ white onions|1 _ garlic cloves|.25 cup chopped cilantro|.25 tsp fine sea salt",
+  "Husk and wash tomatillos. Wrap unpeeled garlic in foil and keep onion in wedges.|Turn vegetables and garlic over direct heat until blistered and soft, 6–10 minutes. Save tomatillo juices.|Peel garlic and stem chile. Pulse everything with cilantro and salt, adding chile gradually to taste.",
+  "Mexican",
+  "tomato"
+ ],
+ [
+  "Grilled guacamole",
+  "Sides",
+  "15 min",
+  "450°F",
+  "A short sear gives ripe avocado a smoky edge.",
+  "2 _ avocados|1 tsp neutral oil|1 _ limes|2 tbsp diced white onion|2 tbsp chopped cilantro|.25 tsp fine sea salt",
+  "Halve and pit firm-ripe avocados. Oil flesh and halve lime.|Grill avocado and lime cut side down directly 1–2 minutes until marked.|Scoop out flesh and mash with onion, cilantro and salt. Squeeze in grilled lime to taste.",
+  "Mexican",
+  "avocado"
+ ],
+ [
+  "Pan con tomate",
+  "Sides",
+  "15 min",
+  "425°F",
+  "Spanish toast rubbed with raw garlic and tomato.",
+  "4 _ sourdough slices|2 _ ripe tomatoes|1 _ garlic cloves|1 tbsp olive oil|.25 tsp fine sea salt",
+  "Halve tomatoes and grate into a bowl until only skin remains. Season pulp with salt.|Grill bread directly 1–2 minutes per side. Rub hot slices lightly with halved garlic.|Spoon on tomato pulp just before serving and drizzle with olive oil.",
+  "Mediterranean",
+  "bread"
+ ],
+ [
+  "Lemon asparagus",
+  "Sides",
+  "12 min",
+  "425°F",
+  "Blistered tips with lemon zest and shaved Parmesan.",
+  ".5 lb thick asparagus spears|1 tbsp olive oil|.25 tsp fine sea salt|1 _ lemons|2 tbsp shaved Parmesan",
+  "Trim woody ends. Toss spears with oil and salt. Zest lemon and halve it.|Lay asparagus across hot grates and place lemon cut side down. Roll spears every 2 minutes for 5–8 minutes until crisp-tender.|Squeeze grilled lemon over asparagus. Finish with zest and Parmesan.",
+  "Mediterranean",
+  "veg"
+ ],
+ [
+  "Feta with blistered tomatoes",
+  "Sides",
+  "25 min",
+  "400°F",
+  "A Greek-style warm dip for torn pita.",
+  "6 oz block feta|1 cup cherry tomatoes|1 tbsp olive oil|.5 tsp dried oregano|.25 tsp chili flakes|2 _ pita breads",
+  "Place feta in a grill-safe pan. Surround with tomatoes, drizzle with oil and sprinkle with oregano and chile.|Cook covered indirectly 15–20 minutes until tomatoes split and cheese softens.|Toast pita directly for 30 seconds per side. Crush tomatoes into cheese and scoop with bread.",
+  "Mediterranean",
+  "cheese"
+ ],
+ [
+  "Shishitos with ponzu",
+  "Sides",
+  "10 min",
+  "475°F",
+  "Japanese bar snack with citrus-soy dip.",
+  ".5 lb shishito peppers|2 tsp neutral oil|2 tbsp ponzu|1 tsp sesame seeds",
+  "Dry peppers, pierce each once and toss with oil.|Preheat a basket over direct heat. Shake peppers in the basket every minute for 4–6 minutes until blistered.|Scatter with sesame and serve ponzu alongside for dipping. Discard stems.",
+  "Asian",
+  "pepper"
+ ],
+ [
+  "Korean corn cheese",
+  "Sides",
+  "20 min",
+  "400°F",
+  "Sweet corn and bubbling mozzarella in a skillet.",
+  "1.5 cup corn kernels|1 tbsp unsalted butter|2 tbsp mayonnaise|.5 cup shredded mozzarella|1 _ scallions",
+  "Sauté corn in butter in a grill-safe skillet directly for 5 minutes until lightly browned.|Move off direct heat and stir in mayo and sliced scallion whites. Top with cheese.|Cover grill 5–8 minutes until bubbling. Finish with sliced scallion greens.",
+  "Asian",
+  "pot"
+ ],
+ [
+  "Miso butter mushrooms",
+  "Sides",
+  "20 min",
+  "425°F",
+  "Miso butter melts into the crevices of grilled mushrooms.",
+  ".5 lb cremini mushrooms|1 tbsp softened unsalted butter|1 tsp white miso|1 tsp neutral oil|1 _ scallions",
+  "Mash butter with miso. Halve large mushrooms, oil and thread onto metal skewers.|Grill directly 8–12 minutes, rotating every few minutes until tender and browned.|Brush with miso butter off heat and top with sliced scallion.",
+  "Asian",
+  "skewer"
+ ],
+ [
+  "Sesame bok choy",
+  "Sides",
+  "15 min",
+  "425°F",
+  "Tender stems with ginger dressing.",
+  "4 _ baby bok choy heads|2 tsp neutral oil|1 tbsp soy sauce|1 tsp grated ginger|1 tsp toasted sesame oil|1 tsp rice vinegar",
+  "Halve lengthwise, wash between leaves and pat dry. Whisk soy, ginger, sesame oil and vinegar.|Brush greens with neutral oil. Point leaves toward cooler side. Grill cut side down 3 minutes and flip for another 2–3 minutes.|Remove when stems are tender. Spoon dressing between leaves.",
+  "Asian",
+  "veg"
+ ],
+ [
+  "Provoleta",
+  "Sides",
+  "15 min",
+  "450°F",
+  "Argentine grilled provolone with a golden crust.",
+  "6 oz thick provolone rounds|1 tsp olive oil|.5 tsp dried oregano|.25 tsp chili flakes|4 _ sourdough slices",
+  "Heat a small cast-iron skillet over direct heat 5 minutes. Brush bread with half the oil and toast 1 minute per side.|Coat skillet with remaining oil and lay in ¾-inch cheese rounds. Sprinkle with oregano and chile.|Cover and cook 3–5 minutes until edges bubble and brown. Move skillet to a trivet and scoop onto toast.",
+  "Caribbean & South American",
+  "cheese"
+ ],
+ [
+  "Oklahoma onion burgers",
+  "Beef",
+  "20 min",
+  "475°F",
+  "Paper-thin onions steam under a crisp-edged patty.",
+  "10 oz 80/20 ground beef|1 _ white onions|2 _ potato buns|2 _ American cheese slices|.5 tsp fine sea salt|1 tbsp yellow mustard",
+  "Shave onions as thin as possible. Preheat a grill-safe steel griddle over direct heat. Divide beef into loose 5 oz balls.|Place balls on steel, pile onions on top and smash thin with a sturdy spatula. Salt and leave for 2–3 minutes until crusty.|Scrape and flip onion side down. Add cheese and cook to 160°F, about 3 minutes. Toast buns and spread with mustard.",
+  "American",
+  "burger"
+ ],
+ [
+  "Blackened fish sandwiches",
+  "Seafood",
+  "25 min",
+  "425°F",
+  "Cajun-spiced white fish meets cool pickle slaw.",
+  "2 _ cod fillets (6 oz each)|2 tsp salt-free Cajun seasoning|.5 tsp fine sea salt|1 tbsp neutral oil|1 cup shredded cabbage|2 tbsp mayonnaise|2 tbsp chopped dill pickles|2 _ potato buns",
+  "Mix cabbage, mayo and pickles. Dry cod and dust with seasoning and salt.|Heat oil in a cast-iron skillet over direct heat. Sear fish 3–5 minutes per side to 145°F, lowering heat if spices smoke.|Toast split buns for 30 seconds. Lift fish onto buns and top with slaw.",
+  "American",
+  "burger"
+ ],
+ [
+  "Honey BBQ drumsticks",
+  "Chicken",
+  "45 min",
+  "400°F",
+  "A sweet glaze brushed on after the skin crisps.",
+  "6 _ chicken drumsticks|1 tbsp neutral oil|1 tsp smoked paprika|.5 tsp fine sea salt|.25 cup barbecue sauce|1 tbsp honey",
+  "Dry drumsticks and rub with oil, salt and paprika. Mix honey and sauce separately.|Cook covered on indirect heat for 25–35 minutes, turning twice, until at least 165°F away from bone.|Crisp directly for 2 minutes, turning often. Brush with glaze and return to indirect heat for 3 minutes to set.",
+  "American",
+  "wing"
+ ],
+ [
+  "Coffee rubbed ribeye",
+  "Beef",
+  "30 min",
+  "475°F",
+  "Fine espresso and ancho chile make a dark, earthy crust.",
+  "2 _ ribeyes (10 oz each)|1 tsp instant espresso powder|1 tsp ancho chile powder|.75 tsp fine sea salt|1 tsp brown sugar|2 tsp neutral oil",
+  "Choose steaks about 1 inch thick. Mix espresso, chile, salt and sugar. Oil steaks and pat seasoning evenly onto both sides.|Sear directly 3 minutes per side. If the sugar smokes heavily, move to indirect heat early.|Close lid on cooler side and cook to 145°F, checking every 2 minutes. Rest 5 minutes and slice across the grain.",
+  "American",
+  "steak"
+ ],
+ [
+  "Fajitas de pollo",
+  "Chicken",
+  "30 min",
+  "450°F",
+  "Lime-seasoned chicken strips and charred sweet peppers.",
+  "1 lb boneless chicken breast|2 _ bell peppers|1 _ red onions|1 tbsp neutral oil|1 tsp ground cumin|1 tsp smoked paprika|.5 tsp fine sea salt|1 _ limes|6 _ flour tortillas",
+  "Pound chicken to ½ inch. Quarter peppers and slice onion into thick rounds. Divide oil, spices and salt between vegetables and chicken on separate plates.|Grill vegetables directly for 4–6 minutes per side until tender. Grill chicken separately about 5–7 minutes per side to 165°F.|Rest 3 minutes. Warm tortillas on grate, then slice vegetables and chicken and finish with lime juice.",
+  "Mexican",
+  "taco"
+ ],
+ [
+  "Baja shrimp tacos",
+  "Seafood",
+  "20 min",
+  "450°F",
+  "Crisp lime slaw with smoky shrimp and chipotle crema.",
+  ".75 lb peeled deveined large shrimp|1 tsp smoked paprika|1 tbsp neutral oil|.25 tsp fine sea salt|1 cup shredded cabbage|2 tbsp lime juice|.25 cup sour cream|1 tsp minced chipotle in adobo|6 _ corn tortillas",
+  "Toss cabbage with half the lime. Mix remaining lime with chipotle and sour cream.|Coat shrimp in oil, paprika and salt. Thread onto metal skewers and grill directly 2–3 minutes per side until pearly and opaque throughout.|Toast tortillas for 15 seconds per side. Layer slaw, shrimp and crema.",
+  "Mexican",
+  "taco"
+ ],
+ [
+  "Portobello quesadillas",
+  "Vegetarian",
+  "25 min",
+  "425°F",
+  "Meaty mushrooms and poblano strips in a crisp tortilla.",
+  "2 _ large portobello caps|1 _ large poblano peppers|1 tbsp olive oil|.25 tsp fine sea salt|1 cup shredded Oaxaca cheese|4 _ flour tortillas",
+  "Remove stems. Brush caps and pepper with oil and salt. Grill directly 4–6 minutes per side until tender and blistered.|Remove pepper stem and seeds. Slice vegetables thinly and divide with cheese among tortillas. Fold closed.|Grill over the cooler edge for 2–3 minutes per side until crisp and melted. Cut into wedges.",
+  "Mexican",
+  "taco"
+ ],
+ [
+  "Rosemary lamb chops",
+  "Lamb",
+  "25 min",
+  "450°F",
+  "A lemon and rosemary dressing catches the hot lamb juices.",
+  "6 _ lamb rib chops (1 inch thick)|1 tbsp olive oil|1 tsp chopped rosemary|1 _ garlic cloves|1 tbsp lemon juice|.5 tsp fine sea salt",
+  "Combine half the oil with chopped rosemary, grated garlic and lemon. Reserve for serving.|Coat chops with remaining oil and salt. Sear directly about 3 minutes per side, keeping the fat edges away from flames.|Finish over indirect heat to 145°F clear of bone. Rest 5 minutes under a loose foil tent and spoon over dressing.",
+  "Mediterranean",
+  "steak"
+ ],
+ [
+  "Chicken shawarma pitas",
+  "Chicken",
+  "30 min + 1 hr chill",
+  "425°F",
+  "A grill adaptation with warm spices and garlicky yogurt.",
+  "1 lb boneless skinless chicken thighs|1 tbsp olive oil|1 tsp ground cumin|1 tsp ground coriander|.25 tsp ground cinnamon|.5 tsp fine sea salt|.5 cup plain Greek yogurt|1 _ garlic cloves|1 tbsp lemon juice|2 _ pita breads",
+  "Mix chicken with oil, spices and salt. Chill 1 hour. Separately stir yogurt with grated garlic and lemon.|Grill unfolded thighs directly 4–5 minutes per side. Cover on indirect heat until 165°F, another 3–8 minutes.|Rest 4 minutes. Toast pita for 30 seconds per side, slice chicken thinly and tuck inside with yogurt.",
+  "Mediterranean",
+  "wing"
+ ],
+ [
+  "Harissa cauliflower steaks",
+  "Vegetarian",
+  "35 min",
+  "400°F",
+  "Spiced cauliflower over a lemony chickpea mash.",
+  "1 _ large cauliflower heads|1 tbsp harissa paste|2 tbsp olive oil|1.5 cup cooked chickpeas|1 tbsp lemon juice|.5 tsp fine sea salt",
+  "Cut two 1-inch center slabs per head through the core. Keep stray florets for the grill basket. Brush slabs and florets with harissa and half the oil.|Sear directly 4 minutes per side. Cover and finish indirectly for 10–15 minutes until stems pierce easily.|Mash drained chickpeas with lemon, salt, remaining oil and enough hot water to soften. Spread on plates and top with cauliflower.",
+  "Mediterranean",
+  "veg"
+ ],
+ [
+  "Salmon teriyaki",
+  "Seafood",
+  "25 min",
+  "400°F",
+  "Japanese-style glazed salmon with toasted sesame.",
+  "2 _ skin-on salmon fillets (6 oz each)|2 tbsp soy sauce|2 tbsp mirin|1 tbsp sugar|1 tsp grated ginger|1 tsp neutral oil|1 tsp sesame seeds",
+  "Simmer soy, mirin, sugar and ginger until lightly syrupy, about 5 minutes. Reserve half separately.|Oil skin and grill skin down, covered over direct heat 5 minutes. Move to cooler side and brush with working glaze.|Cook covered to 145°F, about 4–7 minutes more. Discard working glaze and finish with reserved sauce and sesame.",
+  "Asian",
+  "fish"
+ ],
+ [
+  "Thai moo ping",
+  "Pork",
+  "25 min + 2 hr chill",
+  "400°F",
+  "Coconut milk and fish sauce season these thin pork skewers.",
+  "1 lb boneless pork shoulder|.25 cup coconut milk|1 tbsp fish sauce|1 tbsp brown sugar|2 _ garlic cloves|.5 tsp white pepper",
+  "Slice pork across the grain ¼ inch thick. Mix coconut milk, fish sauce, sugar, minced garlic and pepper. Marinate refrigerated 2 hours.|Discard marinade and weave strips loosely onto metal skewers. Grill directly, turning every 2 minutes for 8–12 minutes.|Move away from strong heat if sugars darken. Check thickest folds for 145°F and rest 3 minutes.",
+  "Asian",
+  "skewer"
+ ],
+ [
+  "Korean mushroom bulgogi",
+  "Vegetarian",
+  "25 min",
+  "450°F",
+  "King oyster mushrooms take on a glossy pear and soy glaze.",
+  "1 lb king oyster mushrooms|.5 _ Asian pears|2 tbsp soy sauce|1 tbsp toasted sesame oil|1 _ garlic cloves|2 _ scallions|1 tsp sesame seeds",
+  "Slice mushrooms lengthwise ½ inch thick and score lightly in diamonds. Grate pear and garlic and whisk with soy and oil.|Brush mushrooms and grill directly 4–5 minutes per side until tender. Baste lightly on each turn.|Slice into strips and scatter with scallions and sesame seeds.",
+  "Asian",
+  "skewer"
+ ],
+ [
+  "Brazilian picanha",
+  "Beef",
+  "30 min",
+  "450°F",
+  "A salt crust and crisp fat cap on top sirloin cap steaks.",
+  "1 lb picanha steaks with fat cap|.75 tsp fine sea salt|1 _ limes",
+  "Cut into 1¼-inch steaks with the grain so the final slices go across it. Score fat shallowly and season all over.|Sear about 3 minutes per side directly. Hold the fat edge against the cooler edge of the grate with tongs for 1–2 minutes. Move away from flare-ups.|Finish covered indirectly to 145°F. Rest 5 minutes and slice thinly across the grain. Serve with lime wedges.",
+  "Caribbean & South American",
+  "steak"
+ ],
+ [
+  "Campfire banana boats",
+  "Dessert",
+  "15 min",
+  "375°F",
+  "Chocolate and marshmallow melt inside the peel.",
+  "2 _ bananas|2 tbsp chocolate chips|.25 cup mini marshmallows|2 tbsp crushed graham crackers",
+  "Slit each unpeeled banana lengthwise through the top skin and halfway into the flesh. Open gently and fill with chocolate and marshmallows.|Stand upright in foil cradles. Grill covered indirectly for 8–12 minutes until soft and melted.|Cool 2 minutes, sprinkle with graham crumbs and scoop with spoons.",
+  "American",
+  "banana"
+ ],
+ [
+  "Skillet berry crumble",
+  "Dessert",
+  "35 min",
+  "375°F",
+  "Juicy summer berries beneath a buttery oat topping.",
+  "2 cup mixed berries|1 tsp cornstarch|1 tbsp sugar|.25 cup rolled oats|2 tbsp flour|2 tbsp brown sugar|2 tbsp softened unsalted butter",
+  "Toss berries, cornstarch and sugar in a small cast-iron skillet. Use a shallow layer for even cooking.|Rub oats, flour, brown sugar and butter together into crumbs. Scatter over fruit.|Cook covered over indirect heat 22–30 minutes until thick bubbles rise through the center and crumbs turn golden. Rest 5 minutes.",
+  "American",
+  "pot"
+ ],
+ [
+  "Grilled strawberry shortcake",
+  "Dessert",
+  "15 min",
+  "400°F",
+  "Toasted pound cake soaks up fresh berry syrup.",
+  "2 _ thick pound cake slices|1 cup sliced strawberries|1 tbsp sugar|1 tbsp softened unsalted butter|.5 cup whipped cream",
+  "Toss strawberries with sugar and mash a few. Let stand 10 minutes.|Spread butter thinly on both sides of cake. Grill directly 45–60 seconds per side until marked.|Spoon berries and juices onto cake and finish with whipped cream.",
+  "American",
+  "bread"
+ ],
+ [
+  "Apple pie packets",
+  "Dessert",
+  "25 min",
+  "400°F",
+  "Warm spiced apples over vanilla ice cream.",
+  "2 _ apples|1 tbsp brown sugar|1 tbsp unsalted butter|.5 tsp ground cinnamon|2 _ scoops vanilla ice cream",
+  "Core and slice apples ¼ inch thick. Divide among individual double foil squares. Sprinkle with cinnamon and sugar and dot with butter.|Seal with room for steam. Grill covered indirectly 15–20 minutes until fork-tender.|Open away from your face. Spoon fruit and caramelized juices over ice cream.",
+  "American",
+  "fruit"
+ ],
+ [
+  "S’mores dip",
+  "Dessert",
+  "12 min",
+  "375°F",
+  "A shareable skillet with a toasted marshmallow lid.",
+  ".5 cup chocolate chips|1 cup mini marshmallows|4 _ graham cracker sheets",
+  "Spread chocolate chips in a small shallow cast-iron pan. Cover with marshmallows in one layer.|Heat covered indirectly for 5–8 minutes until chocolate melts and marshmallows puff. Check early to avoid scorching.|Rest on a trivet for 2 minutes. Break crackers into strips for dipping.",
+  "American",
+  "pot"
+ ],
+ [
+  "Cajeta dessert quesadillas",
+  "Dessert",
+  "12 min",
+  "375°F",
+  "Crisp tortillas with goat’s milk caramel and pecans.",
+  "2 _ flour tortillas|2 tbsp cajeta|2 tbsp chopped pecans|1 tbsp softened unsalted butter|.25 tsp ground cinnamon",
+  "Spread cajeta over half of each tortilla leaving a wide border. Add nuts and fold shut.|Butter the outsides and grill over moderate direct heat 1–2 minutes per side, turning with a spatula.|Let hot caramel settle for 3 minutes. Cut into wedges and dust with cinnamon.",
+  "Mexican",
+  "taco"
+ ],
+ [
+  "Chile lime mango",
+  "Dessert",
+  "12 min",
+  "425°F",
+  "Sweet mango with a tangy chile finish.",
+  "2 _ firm-ripe mangoes|1 tsp neutral oil|1 _ limes|1 tsp chile lime seasoning",
+  "Cut broad cheeks from either side of each pit. Leave skin on and brush flesh with oil.|Grill flesh down directly for 2–3 minutes until golden. Turn onto skin for 1 minute.|Score flesh without cutting skin, squeeze lime over it and sprinkle with seasoning. Eat with a spoon.",
+  "Mexican",
+  "fruit"
+ ],
+ [
+  "Honey ricotta figs",
+  "Dessert",
+  "12 min",
+  "400°F",
+  "Jammy figs, creamy ricotta and pistachio crunch.",
+  "6 _ fresh figs|1 tsp olive oil|.5 cup ricotta|1 tbsp honey|2 tbsp chopped pistachios",
+  "Halve figs and brush cut surfaces with oil. Whip ricotta with half the honey until light.|Grill figs cut side down directly for 1–2 minutes. Turn and warm for 1 minute.|Spoon onto ricotta and finish with remaining honey and chopped pistachios.",
+  "Mediterranean",
+  "fruit"
+ ],
+ [
+  "Thai-style coconut bananas",
+  "Dessert",
+  "15 min",
+  "400°F",
+  "Golden bananas with a warm coconut drizzle.",
+  "2 _ bananas|.5 cup coconut milk|1 tbsp brown sugar|1 tsp neutral oil|1 tbsp toasted coconut flakes",
+  "Simmer coconut milk and sugar with a pinch of salt in a saucepan until slightly thickened, 5–7 minutes.|Peel firm bananas and halve lengthwise. Brush with oil and grill on a clean griddle over direct heat 2 minutes per side.|Spoon coconut sauce over bananas and top with toasted flakes.",
+  "Asian",
+  "banana"
+ ],
+ [
+  "Guava and cheese toasts",
+  "Dessert",
+  "12 min",
+  "375°F",
+  "A Brazilian-inspired pairing of guava paste and mild cheese.",
+  "4 _ brioche slices|2 oz guava paste|3 oz sliced mozzarella|1 tbsp softened unsalted butter",
+  "Slice guava paste thinly. Butter one face of each slice of brioche.|Make sandwiches with butter outside and guava and mozzarella inside. Place on a griddle over moderate direct heat.|Cook 2–3 minutes per side, pressing gently. Cover on the cooler side until melted. Rest 2 minutes and halve.",
+  "Caribbean & South American",
+  "bread"
+ ]
+]);
 const $=id=>document.getElementById(id),book=$('book'),menu=new Set(),checked=new Set();
 let n=4,view=-1;
 function size(){return '<div class=size><strong>Cooking for '+n+' people</strong><div>'+[...['−',2,4,6,8,'+']].map(v=>'<button aria-label="'+(v==='−'?'One fewer':v==='+'?'One more':v+' people')+'" class="'+(n===v?'on':'')+'" '+(n===2&&v==='−'?'disabled':'')+' onclick="resizeMenu('+(v==='−'?n-1:v==='+'?n+1:v)+')">'+v+'</button>').join('')+'</div></div>'}
@@ -52,6 +497,10 @@ const [name,type,,,desc,,,area,k]=recipes[i], ink='#452716', cream='#fff0b9',gol
 const p=(d,c='none',w=3)=>'<path d="'+d+'" fill="'+c+'" stroke-width="'+w+'"/>',e=(x,y,a,b,c,w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke-width="'+w+'"/>',g=(s,x=0,y=0,r=0,z=1)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+z+')">'+s+'</g>',many=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('');
 let marks=many(4,j=>p('M'+(107+22*j)+' 66l-12 30','none',4)),sesame=many(9,j=>e(103+j*11,50+Math.sin(j*3)*7,3,1.6,cream,0)),s='';
 const bun=p('M65 105Q60 132 91 132H207Q232 130 234 105Z',gold),leaf=p('M66 95q-20 23 9 15t25 3 30-3 31 0 32 1 29-3 8-15Z',green);
+if(k==='pot')s=p('M216 70l62-22q16 3 5 14l-65 31Z',ink)+p('M48 72Q51 137 141 135T232 72Z','#55545a')+e(140,73,92,37,ink)+e(140,73,82,30,gold)+many(24,b=>e(85+b%8*16,60+15*Math.floor(b/8)+4*Math.sin(b),8,7,(type==='Dessert'?[cream,'#a54558','#85384d']:[red,cream,gold])[b%3],1.3));
+if(k==='bread')s=many(3,j=>g(p('M-29 34V-10C-55-47 53-54 30-10V34Z',gold)+p('M-23 27V-12C-42-40 41-44 23-10V27Z',cream)+many(5,b=>e(-14+b*7,7*Math.sin(b*5),4,7,type==='Dessert'?red:green,1)),91+j*59,79,12));
+if(k==='banana')s=p('M52 43Q151 145 227 39L238 23L245 28Q216 166 99 119Q60 98 52 43Z','#ffd73d')+p('M67 62Q160 151 228 48',cream)+many(8,b=>e(89+b*17,81+15*Math.sin(b*.48),4,4,ink));
+if(k==='avocado')s=many(2,j=>g(p('M-41 1Q-10-69 18-40Q75 34 14 47Q-53 54-41 1Z',green)+e(0,11,22,22,j?cream:meat),97+j*105,79,j?20:-18));
 if(k==='burger')s=bun+leaf+p('M75 90Q45 78 74 69H225Q252 90 223 97H78Z',meat)+p('M65 74L113 93 150 77 210 90 234 71Z','#ffd432')+e(150,69,82,10,red)+p('M63 64C72 2 226 5 237 64Q163 73 63 64Z',gold)+sesame+(name.includes('avocado')?p('M78 70Q119 45 153 72L107 79Z',green):'');
 if(k==='dog')s=g(p('M48 95Q31 55 67 49L227 46Q264 48 249 97Z',gold)+p('M57 94Q24 81 55 64Q146 45 243 62Q273 82 244 101Z',meat)+p('M47 84Q145 100 253 83Q257 125 216 126H82Q52 123 47 84Z',gold)+'<path d="M66 75q10 -24 22 -7t23 0 25 0 25 0 25 0 26 0 19 0" stroke="'+(name.includes('hot dogs')?'#ffdc37':green)+'" stroke-width="8" fill="none"/>',-8,24,-9);
 if(k==='steak'||k==='potato')s=g(p('M68 87Q51 43 135 33Q196 21 231 66L231 93Q215 134 169 119Q147 107 120 120Q73 137 68 87Z','#94402b')+p('M68 78Q57 39 133 27T229 65Q236 115 182 103T124 104Q72 124 68 78Z',k==='potato'?cream:meat)+marks+p('M145 57l32-10 19 18-30 11Z',gold),0,0,i%2?4:-5);
@@ -66,24 +515,29 @@ if(k==='fruit')s=many(2,j=>g(e(0,8,50,33,gold)+e(0,0,50,30,'#ffcd62')+p('M-30-13
 return '<span class=photo style="background:'+['#ffcc8b','#bdd8bd','#f6b6a2','#b9d9de','#ecd7a8'][(i+areas.indexOf(area))%5]+'"><svg viewBox="0 0 300 155" aria-hidden="true" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+e(151,119,104,14,'#46241321',0)+s+many(3,a=>g(p('M0 0v10M-5 5H5','none',2),[37,249,266][a],[39,28,122][a],a*15))+'</svg></span>'}
 const areas=['American','Mexican','Mediterranean','Asian','Caribbean & South American'];
 try{const saved=JSON.parse(localStorage.getItem('grill-classics-50'));if(saved&&Number.isSafeInteger(saved.n)&&saved.n>=2){n=saved.n;for(const i of saved.ids)if(Number.isInteger(i)&&recipes[i])menu.add(i)}}catch{}
+const courses=['Sides & Starters','Mains','Desserts'];
+let section='All courses';
+function group(i){let r=recipes[i];return courses[r[1]==='Sides'||r[0]==='Buffalo wings'?0:r[1]==='Dessert'?2:1]}
+function choose(i){section=['All courses',...courses][i];course='All dishes';$('course').selectedIndex=0;render()}
 let region='All',query='',course='All dishes';
 function toggle(i){menu.has(i)?menu.delete(i):menu.add(i);checked.clear();render();if(book.open)show()}
-function filter(c){region=c;render()}
-function resetAll(){region='All';course='All dishes';query='';$('search').value='';$('course').selectedIndex=0;render()}
+function filter(c){region=c==='All cuisines'?'All':c;render()}
+function resetAll(){section='All courses';region='All';course='All dishes';query='';$('search').value='';$('course').selectedIndex=0;render()}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[- ]/g,'')}
 function render(){
 try{localStorage.setItem('grill-classics-50',JSON.stringify({n,ids:[...menu]}))}catch{}
 $('top').innerHTML=size();$('list').textContent='Shopping list ('+menu.size+')';
-$('filters').innerHTML=['All',...areas].map(c=>'<button class="'+(region===c?'on':'')+'" onclick="filter(this.textContent)">'+c+'</button>').join('');
+$('filters').innerHTML=['All cuisines',...areas].map(c=>'<button class="'+(region===c||region==='All'&&c==='All cuisines'?'on':'')+'" onclick="filter(this.textContent)">'+c+'</button>').join('');
+$('sections').innerHTML=['All courses',...courses].map((c,j)=>'<button class="'+(section===c?'on':'')+'" aria-pressed="'+(section===c)+'" onclick="choose('+j+')">'+c+'</button>').join('');
 let count=0;
-$('grid').innerHTML=areas.map(a=>{
-if(region!=='All'&&a!==region)return '';
+$('grid').innerHTML=courses.map(a=>{
+if(section!=='All courses'&&a!==section)return '';
 let cards=recipes.map(([name,type,time,heat,desc,ing,steps,area],i)=>{
-if(area!==a||!(course==='All dishes'||course===type||course==='Mains'&&!['Sides','Dessert'].includes(type))||!norm([name,type,desc,ing,area,area==='Asian'?'Asian BBQ':'',name.includes('hot dogs')?'hotdogs':'',desc.includes('Korean')?'kbbq':desc.includes('Japanese')?'jbbq':''].join(' ')).includes(norm(query)))return '';
+if(group(i)!==a||region!=='All'&&region!==area||!(course==='All dishes'||course===type||course==='Mains'&&!['Sides','Dessert'].includes(type))||!norm([name,type,desc,ing,area,area==='Asian'?'Asian BBQ':'',name.includes('hot dogs')?'hotdogs':'',desc.includes('Korean')?'kbbq':desc.includes('Japanese')?'jbbq':''].join(' ')).includes(norm(query)))return '';
 count++;
-return '<article><button class=open onclick="recipe('+i+')">'+photo(i)+'<span class=meta>'+type+' · '+time+'</span><h3>'+name+'</h3><span class=blurb>'+desc+'</span></button><button class="add '+(menu.has(i)?'on':'')+'" aria-pressed="'+menu.has(i)+'" aria-label="Toggle '+name+' on shopping list" title="Add or remove from shopping list" onclick="toggle('+i+')">'+(menu.has(i)?'✓':'+')+'</button></article>'}).filter(Boolean);
+return '<article><button class=open onclick="recipe('+i+')">'+photo(i)+'<span class=meta>'+area+' · '+type+' · '+time+'</span><h3>'+name+'</h3><span class=blurb>'+desc+'</span></button><button class="add '+(menu.has(i)?'on':'')+'" aria-pressed="'+menu.has(i)+'" aria-label="Toggle '+name+' on shopping list" title="Add or remove from shopping list" onclick="toggle('+i+')">'+(menu.has(i)?'✓':'+')+'</button></article>'}).filter(Boolean);
 return cards.length?'<h2 class=section>'+a+' <small>'+cards.length+'</small></h2>'+cards.join(''):''}).join('')||'<div class=section>No matches. <button onclick="resetAll()">Show all recipes</button></div>';
-$('count').textContent=count+' of 50 recipes';
+$('count').textContent=count+' of '+recipes.length+' recipes';
 }
 function ingredients(ids){
 let totals=new Map();
@@ -94,7 +548,7 @@ function frac(q){return (Math.floor(q)||'')+['','⅛','¼','⅜','½','⅝','¾'
 return [...totals].map(([key,q])=>{
 let [unit,...words]=key.split(' '),name=words.join(' '),amount='';
 if(unit==='_'){
-if(q<=1)name=name.replace(/potatoes$/,'potato').replace(/tomatoes$/,'tomato').replace(/leaves$/,'leaf').replace(/peaches$/,'peach').replace(/ears of/,'ear of').replace(/s$/,'');
+if(q<=1)name=name.replace(/mangoes$/,'mango').replace(/potatoes$/,'potato').replace(/tomatoes$/,'tomato').replace(/leaves$/,'leaf').replace(/peaches$/,'peach').replace(/ears of/,'ear of').replace(/s$/,'');
 amount=frac(q)
 }else if(unit==='oz'){amount=q>=16&&q%2===0?frac(q/16)+' lb':frac(q)+' oz'}
 else{
